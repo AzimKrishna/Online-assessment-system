@@ -1,5 +1,10 @@
 <?php 
 include('../config.php');
+session_start();
+if (!isset($_SESSION["role"]) || $_SESSION["role"] !== "teacher") {
+    header("Location: ../login_teacher.php");
+    exit;
+}
 
 //Below code to add exam details
 

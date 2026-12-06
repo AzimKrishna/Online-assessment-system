@@ -17,6 +17,7 @@ if (isset($_POST["signin"])) {
 	if (mysqli_num_rows($check_user) > 0) {
 	  $row = mysqli_fetch_assoc($check_user);
 	  $_SESSION["user_id"] = $row['id'];
+	  $_SESSION["role"] = "teacher";
 	  $_SESSION["fname"] = $row['fname'];
 	  $_SESSION["email"] = $row['email'];
 	  $_SESSION["dob"] = $row['dob'];
